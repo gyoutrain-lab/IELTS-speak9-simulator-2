@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Giyono's IELTS Band 9 Benchmark Simulator</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 850px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .benchmark-card { background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 20px; }
+        .basic { color: #c0392b; font-weight: bold; background: #fff0f0; padding: 5px; border-radius: 4px; display: block; margin-bottom: 10px; }
+        .band9 { color: #27ae60; font-weight: bold; background: #f0fff4; padding: 5px; border-radius: 4px; display: block; }
+        button { padding: 10px 15px; cursor: pointer; background: #2c3e50; color: white; border: none; border-radius: 5px; font-weight: bold; margin-top: 10px; }
+        .voice-btn { background: #3498db; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>IELTS Band 9 Benchmarking Drill</h2>
+    <div id="drill-area"></div>
+    <div style="text-align: center;">
+        <button onclick="prev()">Previous Scenario</button>
+        <button onclick="next()">Next Scenario</button>
+    </div>
+</div>
+
+<script>
+const drillData = [
+    { q: "What do you do for a living?", b: "I am a nurse trainer and I help people with their careers.", p: "I serve as a professional nursing educator and strategic career consultant, primarily focusing on harmonizing clinical certification standards to bridge the gap between local foundational practice and the rigorous requirements of international licensing bodies." },
+    { q: "Why did you choose this career?", b: "I like helping nurses and want to improve healthcare.", p: "I was driven by a fundamental commitment to elevating the global standards of nursing practice; I believe that robust clinical education is the primary catalyst for both systemic health improvement and professional empowerment." },
+    { q: "Is technology good for teaching?", b: "Yes, it makes things easier and faster.", p: "Technological integration is absolutely vital; it significantly optimizes the efficiency of curriculum delivery and allows for a more personalized, data-driven learning experience for students." },
+    { q: "Tell me about a challenge you faced.", b: "I had a hard time changing my teaching style.", p: "I encountered a significant pedagogical challenge that required an immediate pivot; I successfully transitioned to an AI-augmented training model, which proved to be a pivotal inflection point in my career." },
+    { q: "What are your future plans?", b: "I want to work in Australia as a nurse and consultant.", p: "I am currently executing a strategic career transition into the Australian healthcare sector, where I aim to leverage my diverse background in clinical training and analytical consulting to make a substantial, long-term impact." }
+];
+
+let idx = 0;
+function speak(text) { window.speechSynthesis.speak(new SpeechSynthesisUtterance(text)); }
+
+function render() {
+    const item = drillData[idx];
+    document.getElementById('drill-area').innerHTML = `
+        <div class="benchmark-card">
+            <h3>Scenario: ${item.q}</h3>
+            <p><strong>Basic (Your Baseline):</strong> <span class="basic">${item.b}</span></p>
+            <p><strong>Band 9 Benchmark:</strong> <span class="band9">${item.p}</span></p>
+            <button class="voice-btn" onclick="speak('${item.p}')">🔊 Listen to Band 9 Model</button>
+        </div>
+    `;
+}
+
+function next() { if(idx < drillData.length - 1) { idx++; render(); } }
+function prev() { if(idx > 0) { idx--; render(); } }
+render();
+</script>
+</body>
+</html>
